@@ -50,7 +50,7 @@ echo $str; //输出： 新浪微博
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在爬取了一万七千多用户的时候，知乎就返回了错误，需要验证。。。。。
 返回这样的一个链接https://www.zhihu.com/account/unhuman?type=unhuman&message=%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E5%88%B0%E6%82%A8%E7%9A%84%E5%B8%90%E5%8F%B7%E6%88%96IP%E5%AD%98%E5%9C%A8%E5%BC%82%E5%B8%B8%E6%B5%81%E9%87%8F%EF%BC%8C%E8%AF%B7%E8%BE%93%E5%85%A5%E4%BB%A5%E4%B8%8B%E5%AD%97%E7%AC%A6%E7%94%A8%E4%BA%8E%E7%A1%AE%E8%AE%A4%E8%BF%99%E4%BA%9B%E8%AF%B7%E6%B1%82%E4%B8%8D%E6%98%AF%E8%87%AA%E5%8A%A8%E7%A8%8B%E5%BA%8F%E5%8F%91%E5%87%BA%E7%9A%84
-打开ia这个链接时，它会先请求https://www.zhihu.com/api/v4/anticrawl/captcha_appeal
+打开这个链接时，它会先请求https://www.zhihu.com/api/v4/anticrawl/captcha_appeal
 获取到图片的base64编码数据，然后再访问data:image/png:base64,{$str}
-就可以获取到验证码图片，最后似乎是把验证码以json的形式post到获取图片的地址去，然后请求就可以的。至于识别图片里的验证码。。。。我不会啊！！！！！（这个josn是咋样的我忘了。。。没记下来。。可以用抓包工具fiddler抓包看一下）。
+就可以获取到验证码图片，最后似乎是把验证码以json的形式post到获取图片的地址去，大概是这样{"captcha":"nyxe"}，而且还要带上这个字段x-udid，这个字段的信息是存在cookie里的d_c0字段，还有x-xsrftoken字段，是存储在cookie里的_xsrf字段。至于识别图片里的验证码。。。。我不会啊！！！！！。
 （这个base64编码的数据其实也可以用php的base64_decode解码？）
